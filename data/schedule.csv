@@ -1,0 +1,18 @@
+day,session,start,end,lanes
+Mon,Early lap swim,06:00,08:00,6
+Mon,Aquafit,09:30,10:30,2
+Mon,Family swim,16:00,18:00,4
+Tue,Early lap swim,06:00,08:00,6
+Tue,Lessons,17:00,19:00,3
+Wed,Early lap swim,06:00,08:00,6
+Wed,Aquafit,09:30,10:30,2
+Wed,Lap swim,12:00,13:30,4
+Thu,Early lap swim,06:00,08:00,6
+Thu,Lessons,17:00,19:00,3
+Fri,Early lap swim,06:00,08:00,6
+Fri,Family swim,16:00,18:00,4
+Fri,Late swim,22:00,00:30,4
+Sat,Swim club,07:00,09:00,6
+Sat,Family swim,10:00,13:00,6
+Sat,Lap swim,14:00,16:00,4
+Sun,Family swim,10:00,14:00,6
