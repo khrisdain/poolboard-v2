@@ -32,12 +32,12 @@ def load(path: Path) -> list[Session]:
 
 def is_open(session: Session, when: datetime) -> bool:
     """True while the session is running at the given moment."""
-    day = Days[when.weekday()]
+    day = DAYS[when.weekday()]
     now = when.time()
     if session.end > session.start:
         return day == session.day and session.start <= now < session.end
     # the session runs past midnight into the next day
-    next_day = Days[(DAYS.index(session.day) + 1) % 7]
+    next_day = DAYS[(DAYS.index(session.day) + 1) % 7]
     return (day == session.day and now >= session.start) or (day == next_day and now < session.end)
 
 def sessions_on(sessions: list[Session], day: str) -> list[Session]:
