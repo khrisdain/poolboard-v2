@@ -1,11 +1,15 @@
 """Renders the weekly timetable as one static HTML page."""
 from datetime import datetime
 from html import escape
-from itertools import batched
 
 from poolboard.schedule import DAYS, Session, sessions_on
 
 CARDS_PER_ROW = 3
+
+def chunks(items: list, size: int):
+    """Splits items into rows of size. itertools.batched needs Python 3.12"""
+    for i in range(0, len(items), size):
+        yield items[i:i + size]
 
 
 def card(s: Session) -> str:
@@ -24,7 +28,7 @@ def render(sessions: list[Session], built: datetime) -> str:
              "<h1>Riverside Community Pool</h1>"]
     for day in DAYS:
         parts.append(f"<h2>{day}</h2>")
-        for row in batched(sessions_on(sessions, day), CARDS_PER_ROW):
+        for row in chunks(sessions_on(sessions, day), CARDS_PER_ROW):
             parts.append('<div class="row">' + "".join(card(s) for s in row) + "</div>")
     parts.append(f"<p><small>Built {built:%Y-%m-%d %H:%M} UTC</small></p></body></html>")
     return "\n".join(parts)
