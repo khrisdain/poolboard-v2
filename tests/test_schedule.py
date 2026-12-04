@@ -20,3 +20,22 @@ def test_loads_the_timetable():
     sessions = load(Path("data/schedule.csv"))
     assert len(sessions) == 17
     assert [s.name for s in sessions_on(sessions, "Sat")] == ["Swim club", "Family swim", "Lap swim"]
+
+LATE = Session("Fri", "Late swim", time(22, 0), time(0, 30), 4)
+
+def test_closed_at_the_end_time():
+    assert not is_open(LAP, datetime(2026, 12, 7, 8, 0))
+
+
+def test_late_swim_is_open_before_midnight():
+    #Friday Dec 11 at 23:30
+    assert is_open(LATE, datetime(2026, 12, 11, 23, 30))
+
+
+def test_late_swim_is_open_after_midnight():
+    #Saturday Dec 12 at 00:15
+    assert is_open(LATE, datetime(2026, 12, 12, 0, 15))
+
+
+def test_late_swim_closes_at_half_past_midnight():
+    assert not is_open(LATE, datetime(2026, 12, 12, 0, 30))
