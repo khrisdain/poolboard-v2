@@ -18,7 +18,7 @@ def test_closed_on_another_day():
 
 def test_loads_the_timetable():
     sessions = load(Path("data/schedule.csv"))
-    assert len(sessions) == 17
+    assert len(sessions) == 18
     assert [s.name for s in sessions_on(sessions, "Sat")] == ["Swim club", "Family swim", "Lap swim"]
 
 LATE = Session("Fri", "Late swim", time(22, 0), time(0, 30), 4)
